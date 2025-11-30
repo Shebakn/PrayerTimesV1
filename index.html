@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مواقيت الصلاة — قالب</title>
+
+  <!-- فقط HTML + CSS (لا جافاسكربت) -->
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #2b6cb0;
+      --muted:#6b7280;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.75);
+      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, "Noto Naskh Arabic", "Helvetica Neue", sans-serif;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#eef2ff 0%,var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#081124;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:820px;
+      padding:26px;
+      border-radius:var(--radius);
+      background:var(--card);
+      box-shadow: 0 12px 30px rgba(3,15,34,0.08);
+      overflow:hidden;
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    h1{font-size:20px;margin:0}
+    .sub{font-size:13px;color:var(--muted)}
+
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:160px;
+    }
+
+    label.small{font-size:12px;color:var(--muted)}
+    select, .btn{
+      appearance:none;
+      -webkit-appearance:none;
+      border:1px solid #e6eef8;
+      background:var(--glass);
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:14px;
+      outline:none;
+    }
+
+    .btn{
+      background:linear-gradient(180deg,var(--accent),#225e9a);
+      color:white;
+      border: none;
+      padding:9px 14px;
+      cursor:default;
+      font-weight:600;
+    }
+
+    main{display:flex;flex-direction:column;gap:14px}
+
+    .center{display:flex;justify-content:center}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:8px;
+      table-layout:fixed;
+      text-align:center;
+    }
+
+    thead th{
+      background:#f1f7ff;
+      color:var(--accent);
+      font-weight:700;
+      padding:12px;
+      border-radius:10px;
+      font-size:14px;
+    }
+
+    tbody td{
+      background:#fbfdff;
+      padding:14px 10px;
+      border:1px solid #eef6ff;
+      border-radius:10px;
+      font-size:15px;
+    }
+
+    tbody tr td:first-child{
+      text-align:right;
+      font-weight:600;
+      color:#0f172a;
+    }
+
+    .meta{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .meta .item{font-size:13px;color:var(--muted)}
+    footer{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:stretch}
+      .controls{justify-content:space-between}
+      .field{min-width:120px}
+    }
+  </style>
+  <!-- script -->
+   <script type="module" src="UI.js" defer></script>
+</head>
+
+<body> 
+  <div class="wrap" role="region" aria-label="مواقيت الصلاة">
+    <header>
+      <div class="title">
+        <h1>مواقيت الصلاة</h1>
+        <!-- التاريخ معروض كنص افتراضي (فقط HTML/CSS) -->
+        <div class="sub" id="currentDate">التاريخ: --:--</div>
+      </div>
+
+      <div class="controls" aria-hidden="false">
+        <div class="field">
+          <label class="small">الدولة</label>
+          <select id="selectCountry" aria-label="اختيار الدولة">
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="small">المدينة</label>
+          <select id="selectCity" aria-label="اختيار المدينة">
+          </select>
+        </div>
+
+        <!-- زر لعرض مكان، لا يؤدي وظيفة (لأن بدون JS) -->
+        <div class="field" style="min-width:90px">
+          <label class="small">&nbsp;</label>
+          <div id="btnShow" class="btn" role="button" aria-disabled="true">عرض المواقيت</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="center" aria-live="polite">
+        <table role="table" aria-label="جدول مواقيت الصلاة">
+          <thead>
+            <tr>
+              <th>الصلاة</th>
+              <th>الوقت </th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr><td>الفجر</td><td id="fajerTime">--:--</td></tr>
+              <tr><td>الشروق</td><td id="sunriseTime">--:--</td></tr>
+              <tr><td>الظهر</td><td id="dhuhrTime">--:--</td></tr>
+              <tr><td>العصر</td><td id="asrTime">--:--</td></tr>
+              <tr><td>المغرب</td><td id="maghribTime">--:--</td></tr>
+              <tr><td>العشاء</td><td id="ishaTime">--:--</td></tr>
+            </tbody>
+        </table>
+      </div>
+
+      <div class="meta">
+        <div class="item">المدينة المختارة: <strong id="selectedCity">----</strong></div>
+        <div class="item">طريقة الحساب: <strong>Muslim World League (افتراضي)</strong></div>
+      </div>
+
+      <footer>
+        هذه صفحة ثابتة HTML + CSS فقط — القيم افتراضية. لإضافة جلب مباشر من API يلزم JavaScript أو جهة خادم.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

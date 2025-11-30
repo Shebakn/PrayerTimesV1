@@ -1,0 +1,23 @@
+{
+  "SA": {
+    "name": "السعودية",
+    "cities": [
+      { "name": "مكة", "value": "Mecca" },
+      { "name": "الرياض", "value": "Riyadh" },
+      { "name": "جدة", "value": "Jeddah" }
+      
+    ]
+  }, 
+  
+  "YE": {
+    "name": "اليمن",
+    "cities": [
+      { "name": "سيوون", "value": "Seiyun" },
+      { "name": "شبام", "value": "Shibam" },
+      { "name": "تريم", "value": "Tarim" },
+      { "name": "المكلا", "value": "Mukalla" },
+      { "name": "صنعاء", "value": "Sanaa" },
+      { "name": "عدن", "value": "Aden" }
+    ]
+  }
+}
